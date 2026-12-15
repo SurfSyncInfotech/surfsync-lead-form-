@@ -1,0 +1,194 @@
+/* welcome preloader */
+.pre{position:fixed;inset:0;z-index:100;overflow:auto;background:linear-gradient(160deg,#fff 0%,#fff7e8 55%,#eaf3ff 100%);display:flex;padding:24px 20px 34px;cursor:pointer}
+.pre-blob{position:fixed;width:380px;height:380px;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 9s ease-in-out infinite;pointer-events:none}
+.pre-blob.a{background:#ffc861;top:-130px;right:-100px}.pre-blob.b{background:#bcd8ff;bottom:-140px;left:-110px;animation-delay:-4s}
+.pre-in{position:relative;margin:auto;width:100%;max-width:940px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:'art logo' 'art copy';column-gap:54px;align-items:center}
+.pre-logo{grid-area:logo;height:66px;width:auto;justify-self:start;align-self:end;margin-bottom:18px}
+.pre-art{grid-area:art;grid-row:1/-1;position:relative;width:100%;max-width:360px;margin:0 auto}
+.girl{display:block;width:100%;height:auto;overflow:visible}
+.wave-arm{transform-origin:174px 228px;animation:wave 1.2s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}}
+.eyes{transform-origin:120px 113px;animation:eyeblink 3s infinite}
+@keyframes eyeblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.pre-bubble{position:absolute;z-index:2;top:2%;left:0;background:#0f172a;color:#fff;padding:11px 20px;border-radius:20px 20px 4px 20px;font-size:19px;font-weight:700;box-shadow:0 14px 30px rgba(15,23,42,.28)}
+.pre-float{position:absolute;width:46px;height:46px;border-radius:15px;background:#fff;display:grid;place-items:center;font-size:22px;color:var(--blue);box-shadow:0 12px 28px rgba(20,30,60,.16);animation:float2 3.4s ease-in-out infinite}
+.pre-float.f1{left:0;bottom:24%}.pre-float.f2{right:2%;top:12%;color:var(--or2);animation-delay:-1.7s}
+.pre-copy{grid-area:copy;align-self:start;display:flex;flex-direction:column;align-items:flex-start}
+.pre-copy h2{font-size:clamp(27px,3.6vw,44px);line-height:1.12;margin-bottom:12px}
+.pre-copy p{color:var(--mute);font-size:16.5px;line-height:1.6;max-width:430px;margin-bottom:18px}
+.pre-copy ul{list-style:none;padding:0;display:grid;gap:10px;width:100%;max-width:400px;margin-bottom:22px}
+.pre-copy li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 14px;font-size:15px;font-weight:600;box-shadow:0 8px 20px rgba(20,30,60,.07)}
+.pre-copy li span{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:18px;background:var(--orsoft);color:var(--or2)}
+.pre-copy .pre-go{min-height:50px}
+.pre-copy small{color:var(--mute);font-size:13px;font-weight:500;margin-top:12px}
+.pre-bar{position:fixed;left:0;right:0;bottom:0;height:5px;background:rgba(245,158,11,.15)}
+.pre-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2))}
+@media(max-width:760px){
+  .pre-in{display:flex;flex-direction:column;text-align:center;max-width:420px}
+  .pre-logo{height:48px;align-self:center;margin-bottom:6px}
+  .pre-art{max-width:min(210px,26vh)}
+  .pre-bubble{left:-30px;font-size:15px;padding:8px 14px}
+  .pre-float{width:36px;height:36px;font-size:17px;border-radius:12px}.pre-float.f1{left:-22px}.pre-float.f2{right:-22px}
+  .pre-copy{align-items:center;align-self:stretch;margin-top:6px}
+  .pre-copy h2{font-size:25px;margin-bottom:8px}
+  .pre-copy p{font-size:14px;margin-bottom:12px}
+  .pre-copy ul{gap:7px;margin-bottom:14px;text-align:left}
+  .pre-copy li{padding:6px 12px;font-size:13.5px}.pre-copy li span{width:28px;height:28px;font-size:15px}
+  .pre-copy small{margin-top:9px;font-size:12px}
+}
+
+/* more than one choice */
+.group{margin-bottom:6px}.group h4{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#b36b00;margin:6px 0 10px}
+
+/* left side decoration, shown with the other corner art on wide screens */
+.ldec{position:absolute;top:150px;left:calc((100vw - 1040px)/4 - 100px);width:200px;height:500px}
+.ld-phone{position:absolute;top:56px;left:15px;width:170px;height:348px;padding:28px 12px 12px;background:#fff;border:6px solid #0b1020;border-radius:30px;box-shadow:0 22px 50px rgba(16,35,79,.3);display:flex;flex-direction:column;overflow:hidden}
+.ld-notch{position:absolute;top:7px;left:50%;width:46px;height:8px;margin-left:-23px;border-radius:9px;background:#0b1020}
+.ld-screen{flex:1;display:flex;flex-direction:column;gap:11px}
+.ld-tile{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:24px;color:#fff}
+.ld-tile.or{background:linear-gradient(135deg,var(--or),var(--or2))}
+.ld-tile.blue{background:linear-gradient(135deg,var(--blue),#5aa2ff)}
+.ld-tile.dark{background:linear-gradient(135deg,#0b1020,#10234f)}
+.ld-screen strong{font-size:16px;line-height:1.25;font-weight:800;color:var(--ink2)}
+.ld-screen ul{list-style:none;padding:0;display:grid;gap:7px}
+.ld-screen li{display:flex;align-items:center;gap:7px;background:#f6f7fb;border-radius:11px;padding:7px 8px;font-size:11.5px;line-height:1.3;font-weight:600;color:var(--ink)}
+.ld-screen li span{width:19px;height:19px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;background:var(--or)}
+.ld-dots{display:flex;justify-content:center;gap:5px}
+.ld-dots i{width:6px;height:6px;border-radius:9px;background:#dfe3ec;transition:.3s}
+.ld-dots i.on{width:18px;background:var(--or)}
+.ld-chip{position:absolute;z-index:2;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:21px;background:#fff;box-shadow:0 12px 28px rgba(20,30,60,.16)}
+.ld-chip.c-a{top:0;left:4px;color:var(--or2)}.ld-chip.c-b{top:426px;left:148px;color:var(--blue)}
+
+/* quicker taps on touch screens */
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.opt,.budget,.day,.slot,.cta{user-select:none}
+
+/* budget cards */
+.budgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.budget{position:relative;text-align:left;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:22px;border:1.5px solid var(--line);background:linear-gradient(180deg,#fff,#fbfbfd);transition:border-color .25s,box-shadow .25s,background .25s}
+.budget:hover{border-color:var(--or);box-shadow:0 16px 34px rgba(245,158,11,.2)}
+.b-top{display:flex;align-items:center;gap:10px}
+.b-top em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.b-ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--bluesoft);color:var(--blue)}
+.price b{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;color:var(--ink2)}
+.price small{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.meter{display:flex;gap:5px}.meter i{flex:1;height:5px;border-radius:9px;background:#eceef3}.meter i.f{background:linear-gradient(90deg,var(--or),var(--or2))}
+.b-tick{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#fff;transform:scale(0);transition:.25s}
+.budget.on{border-color:var(--or);background:var(--orsoft);box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+.budget.on .b-tick{transform:scale(1)}
+.budget.on .b-ico{background:linear-gradient(135deg,var(--or),var(--or2));color:#fff}
+
+/* voice recorder */
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px;border-radius:20px;border:1.5px dashed rgba(245,158,11,.6);background:var(--orsoft);margin-bottom:14px}
+.rec.live{border-style:solid;background:#fff}
+.rec-btn{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:24px;color:#fff;background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 10px 24px rgba(245,158,11,.45)}
+.rec-btn.stop{background:#e5484d;animation:pulse 1.6s infinite;font-size:20px}
+.rec-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.rec-mid b{font-size:15.5px}.rec-mid small{color:var(--mute);font-size:13px}
+.rec-small{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-size:17px}
+.track{height:6px;border-radius:9px;background:#fff;overflow:hidden}.track i{display:block;height:100%;background:var(--or)}
+.bars{display:flex;align-items:center;gap:3px;height:22px}
+.bars i{width:4px;height:6px;border-radius:4px;background:var(--or);animation:bar .9s ease-in-out infinite}
+@keyframes bar{50%{height:22px}}
+.rec-note{width:100%;font-size:13.5px;color:#9a5b00;margin-bottom:10px}
+
+/* call calendar */
+.picker{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.cal{border:1.5px solid var(--line);border-radius:20px;padding:14px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-head button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.cal-head button:disabled{opacity:.3;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dow{font-size:11.5px;font-weight:700;color:var(--mute);padding:4px 0}
+.day{height:36px;border-radius:11px;font-size:14px;font-weight:600;transition:.2s}
+.day:hover:not(:disabled){background:var(--orsoft)}
+.day.today{box-shadow:inset 0 0 0 1.5px var(--or)}
+.day.on{background:linear-gradient(135deg,var(--or),var(--or2));color:#fff}
+.day:disabled{color:#c8ccd6;cursor:default;box-shadow:none}
+.slots{display:grid;gap:10px}.slots p{font-size:13px;font-weight:600}
+.slot{display:flex;flex-direction:column;text-align:left;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);transition:.2s}
+.slot small{color:var(--mute);font-size:13px}
+.slot.on{border-color:var(--or);background:var(--orsoft);box-shadow:0 0 0 4px rgba(245,158,11,.16)}
+.slot:disabled{opacity:.45;cursor:default}
+.skip{display:block;margin:16px auto 0;font-size:14px}
+
+@media(max-width:620px){
+  .budgets{gap:10px}.budget{padding:13px;gap:11px}.price b{font-size:21px}.b-ico{width:34px;height:34px;font-size:17px}.b-top{gap:7px}.b-top em{font-size:10px;letter-spacing:.08em}
+  .b-tick{top:8px;right:8px;width:22px;height:22px}
+  .picker{grid-template-columns:minmax(0,1fr)}
+  .rec{gap:10px;padding:13px}.rec-btn{width:50px;height:50px;font-size:21px}.rec-small{width:34px;height:34px}
+}
+
+/* small fixes */
+.resend{gap:5px}
+.sub b{white-space:nowrap}
+.skip{padding:10px 14px}
+
+/* language, listen and WhatsApp */
+.tools{display:flex;align-items:center;gap:10px}
+.lang{display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button,.say{border:0;background:none;font:600 13px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer;border-radius:99px;min-height:38px;padding:0 13px}
+.lang button.on{background:var(--or);color:#fff}
+.say{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);min-height:42px}
+.say svg{width:18px;height:18px}
+.say.on{background:#14213d;border-color:#14213d;color:#fff}
+.no-voice{text-align:center;font-size:13px;color:#b45309;margin:0 0 8px}
+.wa-box{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 18px}
+.wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#1faa52;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px;border-radius:99px;box-shadow:0 10px 24px rgba(31,170,82,.3)}
+.wa-box small{color:#7b8497;font-size:13px}
+@media(max-width:420px){
+  .tools{gap:6px}
+  .lang button{padding:0 9px}
+  .say{padding:0 10px}
+}
+
+/* Hindi letters have marks above and below the line, so headings need more room */
+html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] .hero h1{line-height:1.34;letter-spacing:0}
+html[lang=hi] .grad{display:inline-block;padding-top:.08em}
+
+/* laptop screens: the whole first page fits without scrolling */
+@media(min-width:821px) and (max-height:880px){
+  .hero-stage{padding:4px 0 8px}
+  .hero-stage .card .pane{padding-top:22px;padding-bottom:22px}
+  .hero-logo{margin-bottom:12px}
+  .hero .logo.xl img{height:80px}
+  .hl-in{padding:8px 24px}
+  .hero .kicker{margin-bottom:8px}
+  .hero h1{font-size:clamp(30px,3.4vw,42px);margin-bottom:8px}
+  .hero .sub{margin-bottom:16px}
+  .hero .cta.big{padding:14px 36px}
+  .hero .trust{margin-top:14px}
+  .hero .video-wrap{max-width:clamp(180px,calc((100vh - 230px) * .5625),290px)}
+  .hero-stage~.foot{padding:4px 0 8px}
+}
+
+/* phones: easier to tap, and no moving blur behind the page (it makes phones slow). Keep this last. */
+@media(max-width:820px){
+  .blob{animation:none}
+  .nav .ghost,.nav .cta{min-height:46px}
+  .day{height:40px}
+  .cal-head button,.rec-small{width:40px;height:40px}
+  .sub .link{display:inline-block;padding:8px 6px;margin:-8px 0}
+}
+
+/* header logo: no white box, no white flash passing over it */
+.top .logo{background:none;padding:0;box-shadow:none;border-radius:0}
+.top .logo .shine{display:none}
+@media(max-width:620px){.top .logo img{height:50px}}
+
+/* thank-you page colours */
+.thanks{background:linear-gradient(180deg,#ecfdf3 0%,#fff8ec 38%,#fff 70%);border-radius:24px;padding:28px 14px 10px}
+.check{position:relative;width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#34d399,#16a34a);box-shadow:0 14px 34px rgba(22,163,74,.35),0 0 0 9px rgba(34,197,94,.14);display:grid;place-items:center;margin-bottom:24px}
+.check::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(34,197,94,.5);animation:pulse-ring 2.2s ease-out infinite}
+.check svg{width:58%;height:58%}
+.check circle{display:none}
+.check path{stroke:#fff;stroke-width:4.5;filter:none}
+@keyframes pulse-ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.55);opacity:0}}
+.next div{background:#fff;color:var(--ink);border:1px solid #ffe1b3;box-shadow:0 6px 18px rgba(245,158,11,.1)}
+.next b{box-shadow:0 4px 10px rgba(245,158,11,.35)}
+.thanks .sub{max-width:460px;margin-inline:auto}
+@media(max-width:620px){.thanks{padding:22px 6px 6px}.check{width:80px;height:80px}}
+
+/* very small phones, and the WhatsApp button on phones */
+@media(max-width:340px){.budget{padding:10px}.price b{font-size:17px}.price small{font-size:12px}.b-top em{display:none}}
+@media(max-width:620px){.wa-btn{width:100%;font-size:15px;padding:14px 16px}}

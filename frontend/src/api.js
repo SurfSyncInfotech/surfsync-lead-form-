@@ -19,6 +19,16 @@ export const sendOtp = (p) => post('/otp/send', p);
 export const verifyOtp = (p) => post('/otp/verify', p);
 export const submitLead = (p) => post('/leads/submit', p);
 
+export async function uploadVoice(token, blob) {
+  const res = await fetch(`${API}/leads/voice`, {
+    method: 'POST',
+    headers: { 'Content-Type': blob.type, Authorization: `Bearer ${token}` },
+    body: blob,
+  });
+  if (!res.ok) throw new Error('Voice upload failed');
+  return res.json();
+}
+
 export function readUtm() {
   const q = new URLSearchParams(location.search);
   const o = {};

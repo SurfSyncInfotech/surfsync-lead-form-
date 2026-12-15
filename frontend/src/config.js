@@ -8,6 +8,11 @@ import { FaAndroid, FaApple } from 'react-icons/fa6';
 export const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 export const VIDEO_URL = import.meta.env.VITE_VIDEO_URL || '';
 
+// Enquiries are sent to this WhatsApp number (country code first, digits only)
+export const WHATSAPP_NUMBER = '919431856053';
+// The budget choices in words, for the read-aloud voice (same order as BUDGETS)
+export const BUDGET_SPOKEN = ['25 thousand to 50 thousand rupees', '50 thousand to 1 lakh rupees', '1 lakh to 3 lakh rupees', '3 lakh rupees and above'];
+
 export const SERVICES = { options: ['Website Development', 'App Development'], icons: [LuGlobe, LuSmartphone],
   hints: ['Business sites, stores, landing pages, web apps', 'Android, iOS, cross-platform apps and MVPs'] };
 export const BUDGETS = { options: ['₹25,000 – ₹50,000', '₹50,000 – ₹1,00,000', '₹1,00,000 – ₹3,00,000', '₹3,00,000+'],
@@ -32,4 +37,5 @@ export const TYPES = {
 export const EXISTING_TITLE = {
   website: 'Do you already have a website?',
   app: 'Do you already have an app?',
+  both: 'Do you already have a website or an app?',
 };

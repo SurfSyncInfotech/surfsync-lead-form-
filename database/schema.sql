@@ -41,3 +41,14 @@ CREATE TABLE IF NOT EXISTS otp_requests (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX idx_phone_created (phone, created_at)
 ) ENGINE=InnoDB;
+
+-- Preferred call time and voice note (a separate table, so `leads` is untouched)
+CREATE TABLE IF NOT EXISTS lead_extras (
+  lead_id INT UNSIGNED PRIMARY KEY,
+  call_date DATE NULL,
+  call_slot VARCHAR(40) NULL,
+  voice_file VARCHAR(60) NULL,
+  services VARCHAR(20) NULL,
+  project_types VARCHAR(500) NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
